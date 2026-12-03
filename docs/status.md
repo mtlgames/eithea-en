@@ -23,6 +23,15 @@ Updated at the end of every session. Keep it to what the next session needs; his
   u) - left-edge strip erased, text fits the real box (was clipped both sides). Coverage waived (D13).
   Gotchas: `qa_gate init` gives newly added ids credit for old verdicts with the same id - move old verdicts out
   (`verdicts_old/`) after a broken tour; delete stale sheet_N.png from earlier tours before init.
+- **2026-12-03 choice report (user):** "choices have no highlights, all white text". Reproduced in JP and EN:
+  the `command_select` message-window list has no per-option cursor/highlight at all (dev menu, synthetic
+  5-option choice, and the GAKKO01 save prompt; VRAM is identical after a D-pad move). The battle command menu
+  and title menu do highlight (different renderer), so this is the original choice UI, not a text/font regression.
+  While investigating, found and fixed a real gfx bug: `gfx.names()` rebuilt FONT3A from a blank canvas, wiping its
+  non-name sprites (rows 216+: the name-box glow); it now copies the sheet, clears rows 0..215 only, and packs the
+  English labels at 9pt (all 64 fit in rows 0..207). Test: `tests/test_gfx.py::test_name_sheet_keeps_other_sprites`.
+  Open question for the user: which choice screen? A screenshot/save is needed to add a cursor (the original has none
+  in these tests).
 - **Next:**
   1. Phase 9: v1.0 was already published (tag v1.0 = 42ca0c6). v1.1 = `release/Eithea_EN_v1.1.zip`, built 2026-11-12 (check, leftover-JP gate, xdelta re-apply all pass;
      README TESTING updated). Shipped patches applied to rom/ originals match the README SHA-1s and both boot

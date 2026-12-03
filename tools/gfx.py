@@ -71,19 +71,26 @@ def names():
     src = orig("FONT3A.IM")
     rows = tim.indices(src)
     W, H = len(rows[0]), len(rows)
-    canvas = [[0] * W for _ in range(H)]
-    place, x, y, done = {}, 0, 0, {}
-    for i, t in enumerate(SPEAKERS):
-        if t in done:
-            place[i] = done[t]; continue
-        lab, w = label(t)
+    # Keep the sheet's other sprites: rows 216+ hold the 32x32 choice-selection glow (the only highlight a
+    # dialogue choice has). Only wipe the Japanese name-label rows (0..215) before laying out the English ones.
+    LABEL_H = 216
+    canvas = [row[:] for row in rows]
+    for yy in range(LABEL_H):
+        canvas[yy] = [0] * W
+    place, done = {}, {}
+    uniq = list(dict.fromkeys(SPEAKERS))
+    labs = {t: label(t, size=9) for t in uniq}          # 9 pt: 64 labels fit in rows 0..207, keeping row 216+
+    x = y = 0
+    for t in sorted(uniq, key=lambda s: -labs[s][1]):
+        lab, w = labs[t]
         if x + w > W:
             x, y = 0, y + 16
-        assert y + 16 <= H, "name sheet full"
+        assert y + 16 <= LABEL_H, "name sheet full (would overwrite the choice glow)"
         for yy in range(16):
             canvas[y + yy][x:x + w] = lab[yy]
-        place[i] = done[t] = (x, y, w)
+        done[t] = (x, y, w)
         x += w
+    place = {i: done[t] for i, t in enumerate(SPEAKERS)}
     exe = namebox.EXE.read_bytes()
     patch = {}
     reg = {"s6": 22, "s5": 21, "s4": 20}

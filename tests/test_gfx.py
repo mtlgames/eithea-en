@@ -24,3 +24,13 @@ def test_world_map():
             u0, v0, u1, v1 = struct.unpack_from("<4h", b, gfx.MAP_RECT0 + 10 * k)
             assert 0 <= u0 <= u1 <= 255 and 0 <= v0 <= v1 <= 255, k
     assert out["ZENTAI.P"][gfx.MAP_PAGE["ZENTAI.P"]:][:0x10000] == out["ZENTAI1.P"][gfx.MAP_PAGE["ZENTAI1.P"]:][:0x10000]
+
+
+def test_name_sheet_keeps_other_sprites():
+    """The English name labels must not erase FONT3A's non-label sprites (rows 216+: the UI glow)."""
+    import gfx
+    import tim
+    src = gfx.orig("FONT3A.IM")
+    out = gfx.names()[0]["FONT3A.IM"]
+    assert tim.indices(out)[216:] == tim.indices(src)[216:]
+
