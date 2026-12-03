@@ -31,12 +31,13 @@ Updated at the end of every session. Keep it to what the next session needs; his
   non-name sprites (rows 216+: the name-box glow); it now copies the sheet, clears rows 0..215 only, and packs the
   English labels at 9pt (all 64 fit in rows 0..207). Test: `tests/test_gfx.py::test_name_sheet_keeps_other_sprites`.
   Open question for the user: which choice screen? A screenshot/save is needed to add a cursor (the original has none
-  in these tests).
+  in these tests). v1.2 built and published 2026-12-03 with this FONT3A fix (`release/Eithea_EN_v1.2.zip`; check,
+  leftover-JP gate, xdelta re-apply pass; re-applied disc 1 smoked in PCSX-Redux).
 - **Next:**
-  1. Phase 9: v1.0 was already published (tag v1.0 = 42ca0c6). v1.1 = `release/Eithea_EN_v1.1.zip`, built 2026-11-12 (check, leftover-JP gate, xdelta re-apply all pass;
-     README TESTING updated). Shipped patches applied to rom/ originals match the README SHA-1s and both boot
-     (d1 prologue, d2 "swap for DISC 1"). Note: release.py deletes the built .bin - smoke the re-applied patch.
-     Published as GitHub release v1.1 (zip + both xdelta, notes = what's new + README).
+  1. Phase 9: v1.0 was published (tag v1.0 = 42ca0c6); v1.1 (tag v1.1) and v1.2 (tag v1.2 = 3c5d0b8) are GitHub
+     releases (zip + both xdelta, notes = what's new + README). v1.2 = the FONT3A/FONT3A-glow fix only; awaiting
+     user confirmation that the reported choice highlight is back. Shipped patches applied to rom/ originals match
+     the README SHA-1s. Note: release.py deletes the built .bin - smoke the re-applied patch.
   2. Known tour defects, not text bugs: d1_4090 lands on the same scene as d1_4050 (dev-menu path?); d2_11010 mash
      saves to the blank card and sticks on "Overwrite?"; voice-test scenes time out; ending variants share openings.
   3. Inkbox: choice boxes are left-aligned grids; title menu items sit on art (inkbox can't measure) - eyeballed ok.
@@ -58,6 +59,7 @@ Updated at the end of every session. Keep it to what the next session needs; his
      dispatch visual-qa per chunk (d1 first round: 47 ok, issues = map labels, area labels [fixed], card patches).
      Disc 2 not toured yet. Voice-test scenes (d1_8888, d2_1858/3688/681) hang to timeout: drop or waive them.
 - **Known limits:** odd-length names give a double space before suffix pieces; brush-name FMV art kept.
-- **Open bugs:** none.
-- **Waiting on the user:** - (v1.1 published 2026-11-12: GitHub release v1.1, Latest. Pushing needs gh account
-  minhnhattonthat active; nathantonsoniq has no write access.)
+- **Open bugs:** reported "choice list has no highlight" - v1.2 restores the UI glow sprite; awaiting confirmation.
+- **Waiting on the user:** confirm the choice highlight on v1.2 (screenshot/save if still missing). (v1.2 published
+  2026-12-03: GitHub release, Latest. Pushing needs gh account minhnhattonthat active; nathantonsoniq has no write
+  access.)
