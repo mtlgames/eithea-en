@@ -7,6 +7,15 @@ Unofficial English fan translation of **Eithéa (アイシア)**, Atlus / TamTam
 **Found a bug?** [Report it](../../issues/new/choose): untranslated text, typos, overflow, crashes. Attaching a savestate
 helps most.
 
+## Screenshots
+
+<p>
+  <img src="docs/screenshots/01-dialogue.png" alt="Dialogue" width="49%">
+  <img src="docs/screenshots/02-lou-returns.png" alt="Lou returns" width="49%">
+  <img src="docs/screenshots/03-battle.png" alt="Battle" width="49%">
+  <img src="docs/screenshots/04-world-map.png" alt="World map" width="49%">
+</p>
+
 ## Translation status
 
 | Part | Status |
