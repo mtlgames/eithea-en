@@ -10,7 +10,7 @@ Names and style rules: `glossary.md`. Rulings with reasons: `docs/decisions.md`.
 - Smoke: `$SKILL/scripts/emu.py work/build_e/Eithea_disc1.cue --out work/qa/smoke --bios tools/pcsx-redux/bios/SCPH-5500.bin --route tools/routes/boot.txt --frames 16000 --shot-every 60 --mash 200 --smoke`
 - Debug menu: `tools/qa.py debugstart work/qa_START.XT` + build `--override START.XT=work/qa_START.XT` (New Game -> dev menu; battle test = right, down, circle; title menu needs ~13100 frames)
 - Release: `tools/release.py 1.0` -> release/Eithea_EN_v1.0.zip (check, both discs, leftover-JP gate, xdelta3, re-apply verify). Never publish without the user.
-- Clean: `tools/clean.py` (lists rebuildable files; `--yes` deletes). Disc space on H: is tight.
+- Clean: `python -X utf8 "$(python tools/skill.py)/scripts/clean.py"` (lists rebuildable files; `--yes` deletes). Disc space on H: is tight.
 
 ## Text pipeline
 - Scripts: `tools/text.py` (XT 「」 blocks <-> `text/xt/*.json`; kinds msg/choice/mono; `<1>..<10>` codes, `<p>` extra box). Limits: msg 46/46/44 x3 lines, choice 44 (2-column grid: col 2 at char 26), mono 48.
